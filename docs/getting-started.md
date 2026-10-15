@@ -1,3 +1,5 @@
+> **Rendered documentation:** [docs.utpro.dev](https://docs.utpro.dev/uTPro.Feature.GeoLocation/) is the canonical, always-current home of this page.
+
 # Getting Started
 
 ## 1. Install
@@ -6,7 +8,7 @@
 dotnet add package uTPro.Feature.GeoLocation
 ```
 
-No `Program.cs` changes needed — the package self-wires via Umbraco composers.
+No `Program.cs` changes needed â€” the package self-wires via Umbraco composers.
 
 ## 2. First boot
 

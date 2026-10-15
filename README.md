@@ -1,5 +1,7 @@
 # uTPro Geo Location for Umbraco
 
+**Documentation:** <https://docs.utpro.dev/uTPro.Feature.GeoLocation/>
+
 IP-based visitor country detection for Umbraco multi-language sites. Resolves visitor country via
 CDN headers (Cloudflare, AWS CloudFront, Azure Front Door) with an **offline MMDB fallback** —
 then maps the country code to a .NET `CultureInfo` so your site can switch language automatically.

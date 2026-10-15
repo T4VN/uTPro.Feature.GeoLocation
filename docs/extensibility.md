@@ -1,3 +1,5 @@
+> **Rendered documentation:** [docs.utpro.dev](https://docs.utpro.dev/uTPro.Feature.GeoLocation/) is the canonical, always-current home of this page.
+
 # Extensibility
 
 ## Custom providers
