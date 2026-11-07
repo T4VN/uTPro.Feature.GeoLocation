@@ -2,7 +2,7 @@
   "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
   "Category": "Developer Tools",
   "Title": "uTPro Geo Location",
-  "Description": "Detects the visitor's country from CDN headers (Cloudflare CF-IPCountry, AWS CloudFront-Viewer-Country, Azure Front Door) with an offline MMDB fallback (iplocate.io). Maps country codes to .NET CultureInfo for multi-language Umbraco sites. Pluggable provider chain, configurable culture mapping, cookie persistence, and optional auto-culture middleware. Works with Umbraco 16, 17 and 18.",
+  "Description": "Detects the visitor's country from CDN headers (Cloudflare CF-IPCountry, AWS CloudFront-Viewer-Country, Azure Front Door) with an offline MMDB fallback (iplocate.io). Maps country codes to .NET CultureInfo for multi-language Umbraco sites. Pluggable provider chain, configurable culture mapping, cookie persistence, and optional auto-culture middleware. Works with Umbraco 17 and 18.",
   "AuthorDetails": {
     "Name": "T4VN",
     "Url": "https://t4vn.com",
