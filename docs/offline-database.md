@@ -8,7 +8,7 @@ The offline database is a local `.mmdb` file (MaxMind DB format) that maps IP ad
 codes. It is used as the **last resort** when no CDN header (Cloudflare, AWS, Azure) provides the
 country.
 
-No external API calls are made â€” the lookup is a fast, local, memory-mapped file read.
+No external API calls are made — the lookup is a fast, local, memory-mapped file read.
 
 ## Source
 
@@ -68,7 +68,7 @@ deployments):
 }
 ```
 
-This is the default path â€” relative to your project's `ContentRootPath`. You only need to set it
+This is the default path — relative to your project's `ContentRootPath`. You only need to set it
 explicitly if you want a different location. Both relative and absolute paths are supported.
 
 ## Format compatibility
@@ -84,6 +84,6 @@ This means you can also use a GeoLite2-Country MMDB if you already have a MaxMin
 
 ## Privacy
 
-- No external API calls â€” all lookups are local
-- IP addresses are NOT persisted â€” used only during the request lifetime
-- The MMDB file contains only IP ranges â†’ country code mappings (no personal data)
+- No external API calls — all lookups are local
+- IP addresses are NOT persisted — used only during the request lifetime
+- The MMDB file contains only IP ranges → country code mappings (no personal data)

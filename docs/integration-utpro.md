@@ -12,27 +12,27 @@ seamlessly without modifying that middleware's contract.
 
 ```
 Request arrives
-  â†“
+  ↓
 [1] GeoLocation middleware runs (prePipeline via UmbracoPipelineFilter)
-    â†’ Detects country from CDN headers / IP â†’ stores result in HttpContext.Items
-  â†“
+    → Detects country from CDN headers / IP → stores result in HttpContext.Items
+  ↓
 [2] RequestLocalizationOptionMiddleware runs
-    â†’ If URL has language prefix (e.g. /vi/page) â†’ use that culture âœ“
-    â†’ If root URL ("/"):
-        â†’ Try .uTPro.Culture cookie â†’ if found, use it âœ“
-        â†’ Try GeoLocation result from HttpContext.Items â†’ if detected, use it âœ“ (NEW)
-        â†’ Fallback to site's default culture
-    â†’ Set Thread.CurrentThread.CurrentCulture
-    â†’ Store cookie, redirect if needed
+    → If URL has language prefix (e.g. /vi/page) → use that culture ✓
+    → If root URL ("/"):
+        → Try .uTPro.Culture cookie → if found, use it ✓
+        → Try GeoLocation result from HttpContext.Items → if detected, use it ✓ (NEW)
+        → Fallback to site's default culture
+    → Set Thread.CurrentThread.CurrentCulture
+    → Store cookie, redirect if needed
 ```
 
 ### What changes in the uTPro project
 
-1. **`nuget.config`** â€” added local source for the GeoLocation Build folder
-2. **`uTPro.Feature.csproj`** â€” added `PackageReference` to `uTPro.Feature.GeoLocation`
-3. **`RequestLocalizationOptionMiddleware.cs`** â€” added `GetGeoLocationCulture()` helper that reads
+1. **`nuget.config`** — added local source for the GeoLocation Build folder
+2. **`uTPro.Feature.csproj`** — added `PackageReference` to `uTPro.Feature.GeoLocation`
+3. **`RequestLocalizationOptionMiddleware.cs`** — added `GetGeoLocationCulture()` helper that reads
    the GeoLocation result from `HttpContext.Items` (duck-typed via `dynamic` to avoid a hard
-   reference from Foundation â†’ Feature layer)
+   reference from Foundation → Feature layer)
 
 ### Layer compliance
 
@@ -64,4 +64,4 @@ Add to `appsettings.json` of the web project:
 
 > **Note:** `AutoSetCulture` should remain `false` in the uTPro project because
 > `RequestLocalizationOptionMiddleware` handles culture-setting itself. GeoLocation only needs
-> to detect the country and provide a mapped culture â€” the existing middleware does the rest.
+> to detect the country and provide a mapped culture — the existing middleware does the rest.

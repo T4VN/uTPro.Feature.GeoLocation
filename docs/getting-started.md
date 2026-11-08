@@ -8,7 +8,7 @@
 dotnet add package uTPro.Feature.GeoLocation
 ```
 
-No `Program.cs` changes needed â€” the package self-wires via Umbraco composers.
+No `Program.cs` changes needed — the package self-wires via Umbraco composers.
 
 ## 2. First boot
 
