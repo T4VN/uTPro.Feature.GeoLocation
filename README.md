@@ -6,12 +6,12 @@ IP-based visitor country detection for Umbraco multi-language sites. Resolves vi
 CDN headers (Cloudflare, AWS CloudFront, Azure Front Door) with an **offline MMDB fallback** —
 then maps the country code to a .NET `CultureInfo` so your site can switch language automatically.
 
-Works with **Umbraco 16, 17 and 18** (multi-targeted `net9.0` / `net10.0`).
+Works with **Umbraco 17 and 18** (`net10.0`).
 
 [![NuGet](https://img.shields.io/nuget/v/uTPro.Feature.GeoLocation.svg)](https://www.nuget.org/packages/uTPro.Feature.GeoLocation)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/uTPro.Feature.GeoLocation.svg)](https://www.nuget.org/packages/uTPro.Feature.GeoLocation)
 [![Umbraco Marketplace](https://img.shields.io/badge/Umbraco-Marketplace-blue)](https://marketplace.umbraco.com/package/utpro.feature.geolocation)
-[![Umbraco 16+](https://img.shields.io/badge/Umbraco-16%2B-3544B1)](https://umbraco.com)
+[![Umbraco 17 & 18](https://img.shields.io/badge/Umbraco-17%20%26%2018-3544B1)](https://umbraco.com)
 [![License: Free (proprietary)](https://img.shields.io/badge/License-Free%20(proprietary)-green.svg)](LICENSE.txt)
 
 ---
@@ -38,8 +38,8 @@ Works with **Umbraco 16, 17 and 18** (multi-targeted `net9.0` / `net10.0`).
 - **Optional auto-culture** — middleware sets `CurrentCulture` / `CurrentUICulture` for the entire
   Umbraco pipeline (SurfaceControllers, ViewComponents, Views, API controllers)
 - **Pluggable** — add custom `IGeoLocationProvider` implementations via DI
-- **Zero-config install** — self-wires via Umbraco composers, no `Program.cs` changes
-- **Offline DB update** — replace the `.mmdb` file manually or upgrade the NuGet package
+- **Simple setup** - services register automatically via Umbraco composers; add `app.UseGeoLocationDetection()` in `Program.cs` to enable the middleware
+- **Offline DB update** - replace the `.mmdb` file manually or upgrade the NuGet package
 
 ---
 
@@ -49,7 +49,15 @@ Works with **Umbraco 16, 17 and 18** (multi-targeted `net9.0` / `net10.0`).
 dotnet add package uTPro.Feature.GeoLocation
 ```
 
-That's it. The middleware runs automatically. Access the result from any controller or view:
+Register the middleware in `Program.cs` before `app.UseUmbraco()` (and before any localization middleware):
+
+```csharp
+using uTPro.Feature.GeoLocation.Extensions;
+
+app.UseGeoLocationDetection();
+```
+
+Access the detected result from any controller or view:
 
 ```csharp
 // In a SurfaceController, RenderController, or ViewComponent:
@@ -67,7 +75,6 @@ var culture = _geoService.MapToCulture("US");               // CultureInfo("en-U
 
 | Umbraco | .NET | Target |
 |---|---|---|
-| 16 | .NET 9 | `net9.0` |
 | 17 & 18 | .NET 10 | `net10.0` |
 
 ---
@@ -106,7 +113,7 @@ All settings are optional — the package works out of the box. Configure under
 | `UseCookie` | `true` | Persist detected country in a cookie to skip detection on subsequent requests. |
 | `CookieName` | `utpro_geo_country` | Cookie name. |
 | `CookieMaxAgeDays` | `30` | Cookie lifetime in days. |
-| `FallbackCulture` | `en` | Culture used when no country is detected. |
+| `FallbackCulture` | `en` | Reserved/optional fallback culture name. `GeoLocationService` returns `null` when no country is detected; culture fallback is handled by the host application. |
 | `CultureMap` | `{}` | Custom country→culture overrides. Keys: ISO 3166-1 alpha-2. Values: .NET culture names. |
 
 > **Note:** By default only Forwarded (IP resolution) and Offline (MMDB) providers are active.
@@ -173,7 +180,7 @@ Full documentation is available at the [uTPro Docs site](https://docs.utpro.dev/
 |---|---|
 | [Getting Started](https://docs.utpro.dev/uTPro.Feature.GeoLocation/getting-started/) | Install, first boot, access the result |
 | [Configuration](https://docs.utpro.dev/uTPro.Feature.GeoLocation/configuration/) | All `appsettings` keys and their effects |
-| [Culture Mapping](https://docs.utpro.dev/uTPro.Feature.GeoLocation/culture-mapping/) | Custom map vs ISO standard derivation |
+| [uTPro Integration](https://docs.utpro.dev/uTPro.Feature.GeoLocation/integration-utpro/) | Integration with uTPro localization middleware |
 | [Offline Database](https://docs.utpro.dev/uTPro.Feature.GeoLocation/offline-database/) | MMDB source, update strategies |
 | [Extensibility](https://docs.utpro.dev/uTPro.Feature.GeoLocation/extensibility/) | Custom providers, advanced usage |
 

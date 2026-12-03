@@ -13,7 +13,7 @@ seamlessly without modifying that middleware's contract.
 ```
 Request arrives
   ↓
-[1] GeoLocation middleware runs (prePipeline via UmbracoPipelineFilter)
+[1] GeoLocation middleware runs (registered via app.UseGeoLocationDetection() before localization)
     → Detects country from CDN headers / IP → stores result in HttpContext.Items
   ↓
 [2] RequestLocalizationOptionMiddleware runs
@@ -25,14 +25,6 @@ Request arrives
     → Set Thread.CurrentThread.CurrentCulture
     → Store cookie, redirect if needed
 ```
-
-### What changes in the uTPro project
-
-1. **`nuget.config`** — added local source for the GeoLocation Build folder
-2. **`uTPro.Feature.csproj`** — added `PackageReference` to `uTPro.Feature.GeoLocation`
-3. **`RequestLocalizationOptionMiddleware.cs`** — added `GetGeoLocationCulture()` helper that reads
-   the GeoLocation result from `HttpContext.Items` (duck-typed via `dynamic` to avoid a hard
-   reference from Foundation → Feature layer)
 
 ### Layer compliance
 

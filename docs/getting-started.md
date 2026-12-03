@@ -8,12 +8,19 @@
 dotnet add package uTPro.Feature.GeoLocation
 ```
 
-No `Program.cs` changes needed — the package self-wires via Umbraco composers.
+Services and providers register automatically via Umbraco composers.
 
-## 2. First boot
+## 2. Register the middleware
 
-On startup, the middleware activates automatically. It detects the visitor's country on every
-request and stores the result in `HttpContext.Items`.
+Add `app.UseGeoLocationDetection()` in `Program.cs` before `app.UseUmbraco()` (and before any localization middleware):
+
+```csharp
+using uTPro.Feature.GeoLocation.Extensions;
+
+app.UseGeoLocationDetection();
+```
+
+On each request, the middleware detects the visitor's country and stores the result in `HttpContext.Items`.
 
 If no CDN headers are available, the offline MMDB database is used as a fallback. The default
 database ships with the NuGet package at `App_Data/GeoLocation/iplocate-country.mmdb`.
@@ -110,8 +117,13 @@ Providers run in this order (first non-null wins):
 
 | Priority | Provider | Source |
 |---|---|---|
-| 10 | Cloudflare | `CF-IPCountry` header |
-| 20 | AWS CloudFront | `CloudFront-Viewer-Country` header |
-| 30 | Azure Front Door | `X-Azure-ClientIP-Country` or `X-Azure-Geo-Country` |
-| 40 | Forwarded | Resolves real client IP from proxy headers |
-| 100 | Offline | Looks up IP in local `.mmdb` database |
+| 1 | `CustomHeader` | Header configured via `CustomCountryHeader` (active when set) |
+| 10 | `Cloudflare` | `CF-IPCountry` header (opt-in via `EnableProviders:Cloudflare`) |
+| 12 | `Akamai` | `X-Akamai-Edgescape` header (opt-in via `EnableProviders:Akamai`) |
+| 14 | `Fastly` | `X-Geo-Country` or `Fastly-Client-Country` header (opt-in via `EnableProviders:Fastly`) |
+| 16 | `Vercel` | `X-Vercel-IP-Country` header (opt-in via `EnableProviders:Vercel`) |
+| 18 | `Netlify` | `X-Country` header (opt-in via `EnableProviders:Netlify`) |
+| 20 | `AwsCloudFront` | `CloudFront-Viewer-Country` header (opt-in via `EnableProviders:AwsCloudFront`) |
+| 30 | `AzureFrontDoor` | `X-Azure-ClientIP-Country` or `X-Azure-Geo-Country` header (opt-in via `EnableProviders:AzureFrontDoor`) |
+| 40 | `Forwarded` | Resolves real client IP from `CustomIpHeader` or proxy headers (`X-Forwarded-For`, `X-Real-IP`, `CF-Connecting-IP`, `True-Client-IP`) |
+| 100 | `Offline` | Looks up IP in local `.mmdb` database |
